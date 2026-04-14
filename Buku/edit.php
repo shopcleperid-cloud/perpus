@@ -1,4 +1,5 @@
 <?php
+include '../header.php';
 // STEP 1: Tangkap ID dari URL
 include '../koneksi.php';
 $id = $_GET['id'];
@@ -11,38 +12,39 @@ $query = mysqli_query(
 $data = mysqli_fetch_array($query);
 ?>
 
-<!-- STEP 3: Tampilkan form dengan data lama -->
-<form action="proses_edit.php"
-       method="POST">
+<div class="card" style="max-width: 600px; margin: auto;">
+    <h2 style="margin-bottom: 2rem;"><i class="fas fa-edit"></i> Edit Data Buku</h2>
 
-       <!-- Kirim ID lewat hidden input -->
-       <input type="hidden"
-              name="id_buku"
-              value="<?= $data['id_buku'] ?>">
+    <!-- STEP 3: Tampilkan form dengan data lama -->
+    <form action="proses_edit.php" method="POST">
+        <!-- Kirim ID lewat hidden input -->
+        <input type="hidden" name="id_buku" value="<?= $data['id_buku'] ?>">
 
-       <label>Judul Buku:</label>
-       <input type="text"
-              name="judul"
-              value="<?= $data['judul'] ?>">
-       <br><br>
+        <div class="form-group">
+            <label>Judul Buku</label>
+            <input type="text" name="judul" class="form-control" value="<?= $data['judul'] ?>" required>
+        </div>
 
-       <label>Penulis:</label>
-       <input type="text"
-              name="penulis"
-              value="<?= $data['penulis'] ?>">
-       <br><br>
+        <div class="form-group">
+            <label>Penulis</label>
+            <input type="text" name="penulis" class="form-control" value="<?= $data['penulis'] ?>" required>
+        </div>
 
-       <label>Penerbit:</label>
-       <input type="text"
-              name="penerbit"
-              value="<?= $data['penerbit'] ?>">
-       <br><br>
+        <div class="form-group">
+            <label>Penerbit</label>
+             <input type="text" name="penerbit" class="form-control" value="<?= $data['penerbit'] ?>" required>
+        </div>
 
-       <label>Stok:</label>
-       <input type="number"
-              name="stok"
-              value="<?= $data['stok'] ?>">
-       <br><br>
+        <div class="form-group">
+             <label>Stok</label>
+             <input type="number" name="stok" class="form-control" value="<?= $data['stok'] ?>" required>
+        </div>
 
-       <button type="submit">Update</button>
-</form>
+        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+            <button type="submit" class="btn btn-nature"><i class="fas fa-save"></i> Update</button>
+            <a href="index.php" class="btn btn-hapus" style="text-decoration:none;"><i class="fas fa-arrow-left"></i> Kembali</a>
+        </div>
+    </form>
+</div>
+
+<?php include '../footer.php'; ?>
